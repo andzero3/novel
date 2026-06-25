@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>小说详情</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-bar">
+    <button class="icon-btn" onclick="history.back()" aria-label="返回">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="page-title">小说详情</div>
+    <div class="icon-btn" style="visibility:hidden"></div>
+  </header>
+
+  <main class="container safe-bottom">
+    <div id="hero"></div>
+
+    <div class="chapter-panel">
+      <div class="panel-head">章节目录</div>
+      <div class="chapter-list" id="chapterList"></div>
+    </div>
+  </main>
+
+  <script src="js/data.js?v=3"></script>
+  <script src="js/common.js?v=3"></script>
+  <script>
+    const novelId = Number(getQueryParam('id'));
+    const novel = getNovel(novelId);
+    if (!novel) { document.body.innerHTML = '<div class="container empty-state">小说不存在</div>'; }
+
+    const hero = document.getElementById('hero');
+    const inShelf = isInBookshelf(novelId);
+    hero.innerHTML = `
+      <div class="novel-hero">
+        <div class="hero-cover">
+          <img src="${novel.cover}" alt="${novel.title}" onerror="this.style.display='none';this.parentNode.style.display='flex';this.parentNode.style.alignItems='center';this.parentNode.style.justifyContent='center';this.parentNode.style.fontWeight='700';this.parentNode.style.padding='12px';this.parentNode.style.textAlign='center';this.parentNode.innerText='${novel.title}'">
+        </div>
+        <div class="hero-info">
+          <div class="hero-title">${novel.title}</div>
+          <div class="hero-author">${novel.author}</div>
+          <div class="hero-tags">
+            <span class="tag">${novel.category}</span>
+            <span class="tag">评分 ${novel.rating}</span>
+          </div>
+          <div class="hero-desc">${novel.description}</div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="readBtn">开始阅读</button>
+            <button class="btn btn-outline" id="shelfBtn">${inShelf ? '已加入书架' : '加入书架'}</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const progress = getReadingProgress(novelId);
+    const readBtn = document.getElementById('readBtn');
+    readBtn.innerText = progress.chapterIndex > 0 || progress.progress > 0 ? '继续阅读' : '开始阅读';
+    readBtn.addEventListener('click', () => goToReader(novelId, progress.chapterIndex));
+
+    const shelfBtn = document.getElementById('shelfBtn');
+    shelfBtn.addEventListener('click', () => {
+      if (isInBookshelf(novelId)) {
+        removeFromBookshelf(novelId);
+        shelfBtn.innerText = '加入书架';
+      } else {
+        addToBookshelf(novelId);
+        shelfBtn.innerText = '已加入书架';
+      }
+    });
+
+    const chapterList = document.getElementById('chapterList');
+    chapterList.innerHTML = novel.chapters.map((ch, idx) => `
+      <div class="chapter-item" data-idx="${idx}">
+        <span class="title">${ch.title}</span>
+        ${idx === progress.chapterIndex ? '<span class="badge">最近</span>' : ''}
+      </div>
+    `).join('');
+    chapterList.querySelectorAll('.chapter-item').forEach(item => {
+      item.addEventListener('click', () => goToReader(novelId, Number(item.dataset.idx)));
+    });
+  </script>
+</body>
+</html>

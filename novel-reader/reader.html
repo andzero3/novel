@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>阅读</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="reader-body">
+  <div class="brightness-overlay" id="brightnessOverlay"></div>
+
+  <header class="reader-topbar" id="topbar">
+    <button class="icon-btn" onclick="window.location.href='novel.html?id=' + novelId" aria-label="返回">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="reader-chapter-title" id="chapterTitle">章节标题</div>
+    <div class="icon-btn" onclick="window.location.href='bookshelf.html'" aria-label="书架">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </div>
+  </header>
+
+  <article class="reader-content" id="content">
+    <h1 id="articleTitle"></h1>
+    <div id="articleBody"></div>
+  </article>
+
+  <div class="reader-toolbar" id="toolbar">
+    <div class="reader-actions">
+      <button id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>上一章</button>
+      <button id="tocBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>目录</button>
+      <button id="nextBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>下一章</button>
+      <button id="settingsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 6.34L2.1 2.1m17.8 17.8l-4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.07-4.93l-4.24 4.24M6.34 6.34l-4.24-4.24"/></svg>设置</button>
+    </div>
+    <div class="settings-panel" id="settingsPanel">
+      <div class="setting-row">
+        <span class="setting-label">字体大小</span>
+        <div class="setting-control">
+          <button class="icon-btn" id="fontSmall">A-</button>
+          <input type="range" id="fontSize" min="14" max="26" step="1">
+          <button class="icon-btn" id="fontLarge">A+</button>
+          <span id="fontSizeVal">18px</span>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">屏幕亮度</span>
+        <div class="setting-control">
+          <span>暗</span><input type="range" id="brightness" min="0" max="80" step="1"><span>亮</span>
+        </div>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">阅读主题</span>
+        <div class="setting-control theme-options">
+          <div class="theme-dot beige active" data-theme="beige" title="米色"></div>
+          <div class="theme-dot white" data-theme="white" title="白色"></div>
+          <div class="theme-dot green" data-theme="green" title="绿色"></div>
+          <div class="theme-dot dark" data-theme="dark" title="夜间"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=3"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/reader.js"></script>
+</body>
+</html>
